@@ -476,7 +476,12 @@
       archBody.classList.toggle('open', archiveOpen);
       archArrow.textContent = archiveOpen ? '▼' : '▶';
       if (archiveOpen) {
-        archGrid.innerHTML = archived.map(t => taskCardHTML(t, true)).join('');
+        const sortedArchived = [...archived].sort((a,b) => {
+          const va = tsSortVal(a.timestamp);
+          const vb = tsSortVal(b.timestamp);
+          return sortOrder === 'newest' ? vb - va : va - vb;
+        });
+        archGrid.innerHTML = sortedArchived.map(t => taskCardHTML(t, true)).join('');
         archEmpty.style.display = 'none';
       } else {
         archGrid.innerHTML = '';
